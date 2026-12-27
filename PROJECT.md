@@ -34,7 +34,7 @@ Kritiska runtime-regler ska vara begripliga utan Knowledge-retrieval. Knowledge 
 
 ## Aktuell fas
 
-Version 1.0.0 är dokumenterad domänbaslinje. Det separata migrationsreleaseflödet för **GPT Byggaren 1.6.26** är implementerat i `.github/workflows/release.yml`, med versionslåst byggmotor, kontrollsumma, fem runtime-distributioner, projekt-ZIP och valfri Engine ZIP. `project-status.yaml` anger steg 1–25 som slutförda.
+Projektversion 1.5.0 migreras till GPT Byggaren 1.7.1; tidigare 25 utvecklingssteg bevaras. En gemensam profil och bygggate ersätter de parallella äldre byggspåren.
 
 ## Teknikprofiler
 
@@ -47,9 +47,9 @@ Canonical presentation och kortkommandon definieras i `knowledge/reporting-statu
 
 ## Runtime-arkitektur och migrationsspår
 
-Projektet är stateful med maskinläsbar auktoritativ status. Den äldre projektprofilen deklarerar Chat ZIP, Custom GPT, OpenCode och OpenAI Plugin som aktiva, medan Claude Projects är inaktiv. Ordinarie CI validerar detta äldre spår.
+Projektet är stateful. Samma canonical core och tre domänskills projiceras till sex runtime-mål. Custom GPT är pensionerad.
 
-Det migrerade GPT Byggaren **1.6.26**-releaseflödet förbereder en separat projektkopia med modulära Skills. Det bygger fem runtime-distributioner och projekt-ZIP från samma canonical beteende. Källans modulära sammanställning kontrolleras byte-för-byte mot `src/instructions/system.md` med hjälp av `canonical/modular-assembly.json`. Den äldre profilen skrivs inte över av migrationen.
+Claude Plugin innehåller den genererade start-skillen. Resurser isoleras explicit per domänskill. Full värdparitet är ännu inte verifierad; se migrationsrapporten.
 
 ## Valfria verifieringsintegrationer
 
