@@ -1,0 +1,1822 @@
+{
+  "migration": {
+    "source_class": "L2",
+    "target_contract_version": 1,
+    "status": "no_changes"
+  },
+  "decisions": [
+    {
+      "area": "capabilities",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "artifacts",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "workspace_state",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    },
+    {
+      "area": "tools",
+      "action": "preserve",
+      "confidence": "not_applicable"
+    }
+  ],
+  "warnings": [],
+  "changes": {},
+  "opencode": {
+    "status": "ready",
+    "reasons": [],
+    "can_enable_automatically": true,
+    "required_actions": []
+  },
+  "plugin": {
+    "status": "reduced",
+    "reasons": [
+      "Required persistent state depends on the host runtime in Plugin v1."
+    ],
+    "can_enable_automatically": false,
+    "required_actions": [
+      "Verify that the intended plugin host provides the required persistent state."
+    ]
+  },
+  "safe_copy": {
+    "source_type": "directory",
+    "source_unchanged": true,
+    "project_root": ".",
+    "destination": "/workspace/scratch/5fddb063b9b7/migrated"
+  },
+  "custom_gpt_retirement": {
+    "result": "changed",
+    "previously_enabled": true,
+    "legacy_configuration_preserved": true,
+    "automatic_plugin_conversion": false
+  },
+  "existing_project_assessment": {
+    "status": "review_required",
+    "project_contract_present": true,
+    "issues": [
+      "Legacy runtime.openai_plugin needs explicit mapping to runtime.plugin",
+      "No modern build_system.runtime_targets are declared",
+      "Previously enabled runtimes require independent parity review"
+    ],
+    "dependency_inventory": {
+      "knowledge_files": [
+        "knowledge/README.md",
+        "knowledge/architecture-pattern-catalog.yaml",
+        "knowledge/architecture-patterns.md",
+        "knowledge/code-quality-heuristic-catalog.yaml",
+        "knowledge/code-quality-refactoring.md",
+        "knowledge/github-pr-workflow-policy.yaml",
+        "knowledge/github-pr-workflow.md",
+        "knowledge/initial-analysis-prioritization-catalog.yaml",
+        "knowledge/initial-analysis-prioritization.md",
+        "knowledge/refactoring-planning-catalog.yaml",
+        "knowledge/refactoring-planning.md",
+        "knowledge/refactoring-test-safety-catalog.yaml",
+        "knowledge/refactoring-test-safety.md",
+        "knowledge/reporting-status-ux.md",
+        "knowledge/technology-profile-catalog.yaml",
+        "knowledge/technology-profiles.md",
+        "knowledge/ux-usability-catalog.yaml",
+        "knowledge/ux-usability.md",
+        "knowledge/zip-workflow-policy.yaml",
+        "knowledge/zip-workflow.md",
+        "src/custom-gpt/knowledge/architecture-pattern-catalog.yaml",
+        "src/custom-gpt/knowledge/architecture-patterns.md",
+        "src/custom-gpt/knowledge/code-quality-heuristic-catalog.yaml",
+        "src/custom-gpt/knowledge/code-quality-refactoring.md",
+        "src/custom-gpt/knowledge/github-pr-workflow-policy.yaml",
+        "src/custom-gpt/knowledge/github-pr-workflow.md",
+        "src/custom-gpt/knowledge/initial-analysis-prioritization-catalog.yaml",
+        "src/custom-gpt/knowledge/initial-analysis-prioritization.md",
+        "src/custom-gpt/knowledge/refactoring-planning-catalog.yaml",
+        "src/custom-gpt/knowledge/refactoring-planning.md",
+        "src/custom-gpt/knowledge/refactoring-test-safety-catalog.yaml",
+        "src/custom-gpt/knowledge/refactoring-test-safety.md",
+        "src/custom-gpt/knowledge/reporting-status-ux.md",
+        "src/custom-gpt/knowledge/technology-profile-catalog.yaml",
+        "src/custom-gpt/knowledge/technology-profiles.md",
+        "src/custom-gpt/knowledge/ux-usability-catalog.yaml",
+        "src/custom-gpt/knowledge/ux-usability.md",
+        "src/custom-gpt/knowledge/zip-workflow-policy.yaml",
+        "src/custom-gpt/knowledge/zip-workflow.md"
+      ],
+      "candidate_scripts": [
+        "scripts/build_distributions.py",
+        "scripts/build_optional_engine.py",
+        "scripts/check_project_hygiene.py",
+        "scripts/derive_next_step.py",
+        "scripts/detect_technology_profiles.py",
+        "scripts/generate_refactoring_plan.py",
+        "scripts/github_pr_decision.py",
+        "scripts/interpret_progress_command.py",
+        "scripts/offline_companion_routing.py",
+        "scripts/preflight_gpt_builder_1626.py",
+        "scripts/prepare_builder_1626.py",
+        "scripts/stamp_skill_versions.py",
+        "scripts/test_python_profile_detection.py",
+        "scripts/test_stamp_skill_versions.py",
+        "scripts/validate_canonical_assembly.py",
+        "scripts/validate_canonical_engine_fallback.py",
+        "scripts/validate_modular_skill_assembly.py",
+        "scripts/validate_openai_plugin.py",
+        "scripts/validate_opencode_runtime.py",
+        "scripts/validate_project_status.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_runtime_models.py",
+        "scripts/validate_runtime_parity.py",
+        "scripts/validate_skill_sources.py",
+        "scripts/validate_workflow_parity.py",
+        "scripts/zip_work_status.py",
+        "scripts/zip_workspace.py"
+      ],
+      "integration_manifests": [],
+      "tools_verified": false,
+      "knowledge_completeness_verified": false,
+      "review_required": true,
+      "limitations": [
+        "Packaged files do not prove tool availability or permissions.",
+        "A distribution may omit original Knowledge and source dependencies."
+      ]
+    },
+    "ready_for_modern_distribution_build": false,
+    "release_ready": false
+  },
+  "legacy_plugin_plan": {
+    "result": "review_required",
+    "plan": "reconstructed-canonical/plugin-migration-plan.json"
+  },
+  "apply": {
+    "result": "changed"
+  },
+  "engine_migration": {
+    "engine_required": "needs_review",
+    "engine_status": "review_required",
+    "engine_candidates": [
+      "scripts/build_optional_engine.py",
+      "scripts/check_project_hygiene.py",
+      "scripts/derive_next_step.py",
+      "scripts/detect_technology_profiles.py",
+      "scripts/generate_refactoring_plan.py",
+      "scripts/github_pr_decision.py",
+      "scripts/interpret_progress_command.py",
+      "scripts/offline_companion_routing.py",
+      "scripts/preflight_gpt_builder_1626.py",
+      "scripts/prepare_builder_1626.py",
+      "scripts/stamp_skill_versions.py",
+      "scripts/test_python_profile_detection.py",
+      "scripts/test_stamp_skill_versions.py",
+      "scripts/validate_canonical_assembly.py",
+      "scripts/validate_canonical_engine_fallback.py",
+      "scripts/validate_modular_skill_assembly.py",
+      "scripts/validate_openai_plugin.py",
+      "scripts/validate_opencode_runtime.py",
+      "scripts/validate_project_status.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_models.py",
+      "scripts/validate_runtime_parity.py",
+      "scripts/validate_skill_sources.py",
+      "scripts/validate_workflow_parity.py",
+      "scripts/zip_work_status.py",
+      "scripts/zip_workspace.py",
+      "tests/runtime/test_architecture_pattern_catalog.py",
+      "tests/runtime/test_build_distributions.py",
+      "tests/runtime/test_evals.py",
+      "tests/runtime/test_github_pr_workflow.py",
+      "tests/runtime/test_heuristic_catalog.py",
+      "tests/runtime/test_initial_analysis_prioritization.py",
+      "tests/runtime/test_offline_companion_fallback.py",
+      "tests/runtime/test_opencode_distribution.py",
+      "tests/runtime/test_optional_companion_policy.py",
+      "tests/runtime/test_refactoring_planning.py",
+      "tests/runtime/test_refactoring_test_safety.py",
+      "tests/runtime/test_reporting_status_ux.py",
+      "tests/runtime/test_status_models.py",
+      "tests/runtime/test_technology_profiles.py",
+      "tests/runtime/test_ux_usability.py",
+      "tests/runtime/test_zip_workflow.py"
+    ],
+    "existing_engine_package": {
+      "detected": false,
+      "packager_scripts": [],
+      "archives": [],
+      "manifests": [],
+      "canonical_format_detected": false,
+      "project_specific_format_detected": false,
+      "comparison": "no_existing_package_evidence",
+      "integrity_verified": false,
+      "executable_verified": false,
+      "migration_automatic": false
+    },
+    "engine_configuration_present": false,
+    "engine_selftest_verified": false,
+    "plugin_repair_status": "legacy_plugin_requires_mapping",
+    "runtime_parity_status": "unverified",
+    "automatic_plugin_repair": false,
+    "automatic_engine_activation": false,
+    "release_ready": false,
+    "required_actions": [
+      "Classify candidate Python scripts as Plugin runtime requirements, tests, or build-only tools.",
+      "If executable Plugin scripts are required, declare engine.resources and a real engine.selftest.",
+      "Rebuild Plugin using the current canonical distribution builder; inspect Skills and resources.",
+      "Validate all enabled distributions and test the Plugin in its actual host.",
+      "Install/verify the current canonical builder only after reviewing the copied project schema and preserving project-specific files."
+    ]
+  },
+  "generic_discovery": {
+    "schema_version": 1,
+    "status": "analysis_required",
+    "source_files": [
+      {
+        "path": ".github/workflows/README.md",
+        "sha256": "7a75f4db1844eda414b34642667433954c1db869806626781e05defae4d5c0d7",
+        "size": 523,
+        "candidate_roles": []
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "2e2e1030b66865f9fad97026f18f776a8b1876acd935013ba0896128fedeaadc",
+        "size": 2136,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/migration-distribution-build.yml",
+        "sha256": "1e589d14c968ae01931079632c39461dc9bd3c5a9bef306a82f9cede0f97f78e",
+        "size": 6446,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/migration-preflight.yml",
+        "sha256": "fb3eb02af73cf15761ca3e1be7d52c0250400cd05f50635201c16413b81c5de7",
+        "size": 1252,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "sha256": "7344e8c66fda4a0eab61d6195b0831df0cad0c54063f23af8edc5ada4757bc0b",
+        "size": 8732,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": ".gitignore",
+        "sha256": "f75d8438ed48bc0ed8ec94681ca396b8973e7293002f81d6102e6071ef641f40",
+        "size": 96,
+        "candidate_roles": []
+      },
+      {
+        "path": "PROJECT.md",
+        "sha256": "414b71d106f0e988b28764b4b9901a63e6b405d15bde7fc24eddce3b7f33ce32",
+        "size": 5335,
+        "candidate_roles": []
+      },
+      {
+        "path": "README.md",
+        "sha256": "937b522f4c91a5d458bffc82bf3eca8b4afffbfcd9efdf89ffefdb0526716a2f",
+        "size": 2564,
+        "candidate_roles": []
+      },
+      {
+        "path": "RELEASE.md",
+        "sha256": "b68047ca9abcc366197dad32db7668e04c98f6e4ba4368593e988bfc2817e242",
+        "size": 1106,
+        "candidate_roles": []
+      },
+      {
+        "path": "STATUS.md",
+        "sha256": "6fa2441718c726523bb64ee82cddbd545f65bde3472429a88eb2e13cf31fb443",
+        "size": 1950,
+        "candidate_roles": []
+      },
+      {
+        "path": "canonical/assembly.json",
+        "sha256": "9f2ee7f94b28bbc3896d717dd8fce05a29935505f00cbac002a6bda109b42a65",
+        "size": 514,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "canonical/modular-assembly.json",
+        "sha256": "17c3baa041b612ee46adfef4735408ce9c0e473ae62fc05abaf34df7f7172ce5",
+        "size": 2686,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "docs/artifact-review-1.6.26.md",
+        "sha256": "9e8c90fe8fd1e97d88b1669179430a9ba94c009614c76b613b590e0f1c533008",
+        "size": 2480,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/canonical-builder-trial-1.6.26.md",
+        "sha256": "659bfb95f9118baabca67dd9d9a8ba1583bbcd026d8d1273ec75b9845f0d5749",
+        "size": 2369,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/concept-analysis.md",
+        "sha256": "ab949c3ee0227daded5150296b71cb8335c6238807c9bfc185b80730862ba41b",
+        "size": 19244,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/development-plan.md",
+        "sha256": "199a67922badfe4504bfa9d134a6453e5af9c03ef7373bee9fd60849fb231774",
+        "size": 18986,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/five-runtime-build-trial-1.6.26.md",
+        "sha256": "7ee7e6d41b5dff48af7a8ea494827bd4123629e9ea778dd54ecba07d39394ae7",
+        "size": 3028,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/known-limitations.md",
+        "sha256": "7eb15437b6ab6a917f29855f612b0fdcf22a79c22cd3be0f46f26fe6ea5a03b2",
+        "size": 1540,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-engine-verification-1.6.26.md",
+        "sha256": "cd3af91de8602346fa1f4e7fb5dabe538e32a3990d0d74634859e3c4234be73d",
+        "size": 1892,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-execution-results-1.6.26.md",
+        "sha256": "39c81a1b2d3c358e655fa01adcc772fd20f859566ac09a9e98983991db70e874",
+        "size": 2319,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/migration-gpt-byggaren-1.6.26.md",
+        "sha256": "f7522b95645c5cd9ee0293abcd5bf446a4cbd74b056f0c62d5a183512027a287",
+        "size": 3496,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/plugin-mapping-decision-1.6.26.md",
+        "sha256": "cd7913170715bacbeb94bdc0d75daf0ddfc21b650700cfcbbadc5306327ea391",
+        "size": 3751,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-notes-gpt-builder-1.5.0-migration.md",
+        "sha256": "3c6afc1f111ef72d50af60156d56007d29b68d0c5c0fa6685fd549124b28fe48",
+        "size": 759,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/release-readiness.md",
+        "sha256": "2d9ba15f7d1cde43ba0d8b346513c8c00058c5bec13cec8cf51f24dd8815c9d0",
+        "size": 2707,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "docs/runtime-parity.md",
+        "sha256": "ad12623d5587e5ffcf1fe605d10c04a2eec78abd5c074b416ba89db5c127a05b",
+        "size": 2726,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "evals/README.md",
+        "sha256": "6378f1ff7b48456c7d0309c5f279b8c8f99bef18c3325b8c86ca86b4b1b9eb6f",
+        "size": 5736,
+        "candidate_roles": []
+      },
+      {
+        "path": "evals/e2e-cases.json",
+        "sha256": "b9a13f13ae713d32da9e22816a257ef27c401ad050b334b73b9c25fba3331c20",
+        "size": 3353,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/01-resume.yaml",
+        "sha256": "c5f4275ae4e2b351d4a2bf3b8bf674124f82c8ab019fe39774235695204561a1",
+        "size": 274,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/02-validation-failure.yaml",
+        "sha256": "14fa3bda75bcb6203b1bf426dcab0c041469a88e50b1d32906f1c60403def958",
+        "size": 289,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/03-github-pr.yaml",
+        "sha256": "56f6c5f5be4b7f57199058a24b133c63fa11a02defd7f77d1340b74cae69bd36",
+        "size": 276,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/model-compatibility/04-zip.yaml",
+        "sha256": "f270f72b66af6ccb8ca1d1284b5839364aca9cdc5bb1c8a05b9948804fa34a6c",
+        "size": 217,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "evals/scoring-rubric.md",
+        "sha256": "26a6cc198ce5181f24d51217da3db1a5df0c4ac0d3e0fd41750ff9cc0c2db665",
+        "size": 724,
+        "candidate_roles": []
+      },
+      {
+        "path": "examples/planning/refactoring-plan.md",
+        "sha256": "25d4ba51855821d2a651fe694a5a903e7519ca062cff25ea23d0a13c62439215",
+        "size": 2439,
+        "candidate_roles": []
+      },
+      {
+        "path": "examples/planning/refactoring-plan.yaml",
+        "sha256": "1ae21dede7a78b741ef9e0ec587288a682c4fb2fb03f0f39164d327f7e638d18",
+        "size": 2467,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "gpt-project.yaml",
+        "sha256": "3989cf8ca293f7456e2e9e244f73c9269833c17ff0ba7d307ba2647b0955828c",
+        "size": 9337,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/README.md",
+        "sha256": "48f48024d9abda316f6988b9df246ab7e8a7e61e1b67e9afde91f0f83656f27f",
+        "size": 664,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/architecture-pattern-catalog.yaml",
+        "sha256": "d3c114d96419bec071866f8ad3d846913b934bcda5fb5c7c98d255dd421a9efa",
+        "size": 3134,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/architecture-patterns.md",
+        "sha256": "1946480c56cebc0e438b367aa93b2c798ad18f25aa7ab041b21a2ee84bf976c2",
+        "size": 9476,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/code-quality-heuristic-catalog.yaml",
+        "sha256": "3676dd1dc9b5e5290f049a6dfb0d2c4c644f528fdedc49388ef76b6618d27728",
+        "size": 4719,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/code-quality-refactoring.md",
+        "sha256": "549eba95c26c326c37dbac10a1b1e7805655d9fc6ae7c5009dd6c2dcaa71aaea",
+        "size": 12167,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/github-pr-workflow-policy.yaml",
+        "sha256": "0ab0edc56e887a9e708bee76120cf6e822e2a342c2d8b1cbde2893bae1e28b28",
+        "size": 721,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/github-pr-workflow.md",
+        "sha256": "17a4025043f4e41fb11e314610cc0fb8ba6f9b5b39c695c48740efde450b607e",
+        "size": 3756,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/initial-analysis-prioritization-catalog.yaml",
+        "sha256": "a78d4cb6860b948aa4bca438dced34895046f5adc8206f3ba9344b6a98e61f05",
+        "size": 2201,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/initial-analysis-prioritization.md",
+        "sha256": "984dfb04091ea1870192460dc9f22aec64cadda960ff51b1945f0c1cec814a6a",
+        "size": 6726,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/refactoring-planning-catalog.yaml",
+        "sha256": "0b73f05e58321625909f61f62f4463534668cb2115b02c583f850a93d37b1d91",
+        "size": 1444,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/refactoring-planning.md",
+        "sha256": "1c3000c115b9b70c88984cdd704d99837702a899497c6b000116e70a5ff8d8cd",
+        "size": 4565,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/refactoring-test-safety-catalog.yaml",
+        "sha256": "128b3ca4b805d06b9d523286e17c748fdec79c3193be06e8a25a0043a50836d3",
+        "size": 2625,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/refactoring-test-safety.md",
+        "sha256": "6fbd70453a9755b55e0f5cc39f6f40f0ad53993f4cf4874a981b5893331196bb",
+        "size": 7154,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/reporting-status-ux.md",
+        "sha256": "b450e30f993cbf1a880ae3eb0e5757492d5267ed706f8c2a22797615f51aa45c",
+        "size": 4456,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technology-profile-catalog.yaml",
+        "sha256": "24e6cd970abf7e7c88cd58cf2e134f49f0acbbf3d9a858d5b05ca6f9537e5ec3",
+        "size": 1495,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/technology-profiles.md",
+        "sha256": "e89d3ee5e831da053287c58db96e69becb0636d06120a40a790534489d1ec020",
+        "size": 4824,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/ux-usability-catalog.yaml",
+        "sha256": "007c9848c36da6701104b752869a7b09261adf264f89195adc0b4378ac9f16ec",
+        "size": 2170,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/ux-usability.md",
+        "sha256": "98fb59637670a3b922d9c84a76e53272600458f2e279b88ce7da8c6681fbfe56",
+        "size": 4751,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/zip-workflow-policy.yaml",
+        "sha256": "e443d34a707e85a9c70d3d45491e5b7a24e0c3744fcb09ae4030c0850e58096d",
+        "size": 791,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "knowledge/zip-workflow.md",
+        "sha256": "3df73d6b3cb95210307c55ec9c9bac0d8671b62a5bb10cd524cccf4ade9fbf79",
+        "size": 5307,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "project-status.yaml",
+        "sha256": "a68cea0deeb6edfcdc744490a63d7a004a459517fcbb16841bf4a40a3b80c491",
+        "size": 1199,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "reconstructed-canonical/plugin-migration-plan.json",
+        "sha256": "1a80ea8ded5d15fac57ac649556a95891b2bb823ded56b5d55a214f50ba918a0",
+        "size": 1197,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "requirements-ci.txt",
+        "sha256": "41ff34a34a2a10f77bb92882195968ff6ad7a19cb51ecfcb5daceb3deb7b3700",
+        "size": 43,
+        "candidate_roles": []
+      },
+      {
+        "path": "schemas/README.md",
+        "sha256": "b3d59175c8b47cae851c92a6038da00ab9fbe356a930636ff964fbb897b84f93",
+        "size": 1771,
+        "candidate_roles": []
+      },
+      {
+        "path": "schemas/analysis-report.schema.json",
+        "sha256": "acaf24d9575b321617363b6802c38b215636b01af25f749cfd4e00230fb0d95a",
+        "size": 3120,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/artifact-contract.schema.json",
+        "sha256": "a6a43ab42dad9e8f6ca7a2d3837ff0223515e76165b0eefdd4ebb9dd7a0dc23a",
+        "size": 1354,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/capability-contract.schema.json",
+        "sha256": "c922623d738c2026bf4dddcacfeb3cf9fb6c3e0865b701873566b37dbdea6b8f",
+        "size": 2483,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/examples/finding.yaml",
+        "sha256": "71ce6b0e83b25fe33d1db41b1a9dd977440bcb7f2ecbced48136ac1aac46f4f3",
+        "size": 918,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/examples/refactoring-plan.yaml",
+        "sha256": "e2b8a1e71202a5386108493edc7279c3950f73f8295b03ddc378e8b19b39c414",
+        "size": 2028,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/examples/work-status-github.yaml",
+        "sha256": "9f2825c989ace24ce8209b505faa2fccb01f16800d1895cd7728a5b0f3c951b4",
+        "size": 628,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/examples/work-status-zip.yaml",
+        "sha256": "9ab5677005360cea9f6075d8437dc79975858a1aab3ae7773cb17dfd9b66910f",
+        "size": 675,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/finding.schema.json",
+        "sha256": "02c7bca81c4ecdbcab2af467934bc083b72ca091370e19ab083f073267099bd3",
+        "size": 2390,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/project-status.schema.json",
+        "sha256": "02e191da63e7a55b46062375c4d660581c4966037b47b8ba5cd6a4ac3cf17faa",
+        "size": 1982,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/refactoring-plan.schema.json",
+        "sha256": "f38b5cb821756a6f852a2cfba4a4f6a22af6b1dba1bdd2471657d395a3bae76d",
+        "size": 2716,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/source-manifest.schema.json",
+        "sha256": "a4477f660bbdeebd643e4ba9189421492ec39ad15690bf2037f20299be1c3c69",
+        "size": 1105,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/tool-contract.schema.json",
+        "sha256": "e646dd38600d82640811be3778c41bd355d4a5dee3e3723ba18765e3c14215ed",
+        "size": 2115,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/work-status.schema.json",
+        "sha256": "4f6107ab49913f515a707325fd2abb5572d20c937165ea139c6b97e6d9fc3e0f",
+        "size": 4760,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "schemas/workspace-state-contract.schema.json",
+        "sha256": "3474310e87da743687ad367e9b1b70c7bf9d8bed2aca80afa9d2a5208136454d",
+        "size": 2141,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "scripts/README.md",
+        "sha256": "4d249d4cb418b6be56774777024100acbdb340c9f08a64a2b85ef7a972ea2ba0",
+        "size": 372,
+        "candidate_roles": []
+      },
+      {
+        "path": "scripts/build_distributions.py",
+        "sha256": "eeed910d24929aab41a3cf24e9046ba1ed2ed643f9487853d8427a298c24c34f",
+        "size": 16211,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/build_optional_engine.py",
+        "sha256": "b4cfdeb3f59b4c55d89074a67b17c19c165e8ecc7b6af4454fd61e9db167fa88",
+        "size": 3198,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/check_project_hygiene.py",
+        "sha256": "6ba5d04292302694bf2d4282ef42c00f2c54c042fbc56f9f3f4bc6e50e3bb5a5",
+        "size": 1304,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/derive_next_step.py",
+        "sha256": "3f4a49ee7e0dbfeb2db702a00a5836b259a23c7368b9444407978faa7aaf4d8c",
+        "size": 2941,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/detect_technology_profiles.py",
+        "sha256": "6da2a1b1a16f5afe141b246bec9e46a3ee51748df153c7472749f9596774bd6a",
+        "size": 4556,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/generate_refactoring_plan.py",
+        "sha256": "fff078cceda4a33f172687760f47b81f1a71397f41ffd365242042eb040ebcad",
+        "size": 8646,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/github_pr_decision.py",
+        "sha256": "b3aadbddeb06041350c1b9f6a8955fb2a446665584022f217e7a4f7cff6f5c6a",
+        "size": 962,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/interpret_progress_command.py",
+        "sha256": "e108e1b048605fb54f0d8c4a6129f6a42dc78f43ebe0601657e775a4ad15d549",
+        "size": 934,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/offline_companion_routing.py",
+        "sha256": "d55bd7d9738803728e6671b70d9780a175a350b03afb7a24de77136df3207d33",
+        "size": 2240,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/preflight_gpt_builder_1626.py",
+        "sha256": "da502996eb1fc5e2e214bb02f4262ea9542e73ce9cd5a46744c7c6d784fd4a75",
+        "size": 2509,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/prepare_builder_1626.py",
+        "sha256": "41a5be197e064ec220627369b34135d4c89079cf1e411939e377ef03fbc05047",
+        "size": 3215,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/stamp_skill_versions.py",
+        "sha256": "f8465537e5e95a080daae870dbac6de820ae8ca01231e442d5f30435d36c4e83",
+        "size": 4239,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/test_python_profile_detection.py",
+        "sha256": "e535f5ada62e394aa2e7c84e549e1f880a1ff1ef2c7447902ccd0d7157076e9b",
+        "size": 1096,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/test_stamp_skill_versions.py",
+        "sha256": "71d147730455e9367dcb0468e599fec6ee9eb6d42476937bcb5cf964c71dad0a",
+        "size": 1052,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_canonical_assembly.py",
+        "sha256": "ff76d1ac42d8ed6b1f269439f56790648aec010b67b20c266eee160d6f4967b7",
+        "size": 949,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_canonical_engine_fallback.py",
+        "sha256": "48c39b5817fa19e3b37362be15b1c5c048bc3479b836c39e60f4e73fcfea87e6",
+        "size": 1039,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_modular_skill_assembly.py",
+        "sha256": "f4b74e7f2c080f82776020dc6a2e30893cf66c9b41d28042b09ea6adb27fff43",
+        "size": 1125,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_openai_plugin.py",
+        "sha256": "b4d6e83acdf01ecab68dfb119a8f7184d70009ffabdb05848dcc55ab010d1e90",
+        "size": 5718,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_opencode_runtime.py",
+        "sha256": "8093b2548dff0ee528095ca2f6e44f7c54cce4c9de2a6149170fcc8852e223ec",
+        "size": 2267,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_project_status.py",
+        "sha256": "ff5355ddeb3699c9db38698a808a6cde4b1282ddb4d91e8f4aa8455a4bdb47ff",
+        "size": 2385,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_release_readiness.py",
+        "sha256": "a9cffe23671b31c66f936d52574924ea4232934e72d19dec87b7f93ed51814b1",
+        "size": 3040,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_runtime_models.py",
+        "sha256": "6340c2c567cbee2e10a66cd5ce24bfaff259e1474cdc256223a21540bef194f1",
+        "size": 1388,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_runtime_parity.py",
+        "sha256": "6102768711652e973ac6120f2945cde3ffd69a4b11bfbe6188f68a2cc7a234b9",
+        "size": 5326,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_skill_sources.py",
+        "sha256": "5aef218b5524f697d2230fcbd7eea44113b911ee305fff499e3956dda8179bda",
+        "size": 951,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/validate_workflow_parity.py",
+        "sha256": "5a893a352fe2be46f5a64e40ba304d0f59f5b61a96031fd9027c1a711a310f46",
+        "size": 1881,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/zip_work_status.py",
+        "sha256": "2a08fa4feee137a78aa1e0624477431789abd8895fc3abe803d0f495eb2526d0",
+        "size": 4356,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "scripts/zip_workspace.py",
+        "sha256": "78c428ccbf4eb99f22a09a8ad1c1fb25c5b6f599c20d9d7c94bfa01ca2eb08bb",
+        "size": 7625,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "skills/kodanalys/SKILL.md",
+        "sha256": "921352a6dcaab975e94e583e3c6277aadf87bfc8d48eff7b93f215ff3438ba46",
+        "size": 1132,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/leverans-och-status/SKILL.md",
+        "sha256": "382d98d5a09ccc4b53781bcbcd4c0e1eb54fb44b50ded52288ff1b0603a3ee9b",
+        "size": 1934,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "skills/refaktorering/SKILL.md",
+        "sha256": "be25976ae5345d0e0829d68702e0f3b995a8ac06d911b18ab787512453df431b",
+        "size": 1189,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "src/conversation-starters/README.md",
+        "sha256": "6d7ea49af2c2a0d537578de8f7897be9e8195c06511a7f521a121941a6b8365b",
+        "size": 744,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/custom-gpt/CONFIGURATION.md",
+        "sha256": "c81bfcc244fff5c119043edf400af95465c6b0cba844827da08f59b1ea51e76d",
+        "size": 1894,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/custom-gpt/INSTRUCTIONS.md",
+        "sha256": "034df7b0ef2858ac82dd122c69a6656031f8479d6eac6c1bda5558df0f1b54a8",
+        "size": 6570,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/KNOWLEDGE-MANIFEST.md",
+        "sha256": "4686dd65efac9f67b6e0f331dbd1eadea57eb4f797a81462f3c1e7a5b24293c8",
+        "size": 637,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/custom-gpt/RUNTIME-PARITY.md",
+        "sha256": "9f1f32429484b09d43f55508016099f6f30183fe1ebfb5d75025956fb444f2e7",
+        "size": 1422,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/custom-gpt/knowledge/architecture-pattern-catalog.yaml",
+        "sha256": "d3c114d96419bec071866f8ad3d846913b934bcda5fb5c7c98d255dd421a9efa",
+        "size": 3134,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/architecture-patterns.md",
+        "sha256": "1946480c56cebc0e438b367aa93b2c798ad18f25aa7ab041b21a2ee84bf976c2",
+        "size": 9476,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/code-quality-heuristic-catalog.yaml",
+        "sha256": "3676dd1dc9b5e5290f049a6dfb0d2c4c644f528fdedc49388ef76b6618d27728",
+        "size": 4719,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/code-quality-refactoring.md",
+        "sha256": "549eba95c26c326c37dbac10a1b1e7805655d9fc6ae7c5009dd6c2dcaa71aaea",
+        "size": 12167,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/github-pr-workflow-policy.yaml",
+        "sha256": "0ab0edc56e887a9e708bee76120cf6e822e2a342c2d8b1cbde2893bae1e28b28",
+        "size": 721,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/github-pr-workflow.md",
+        "sha256": "17a4025043f4e41fb11e314610cc0fb8ba6f9b5b39c695c48740efde450b607e",
+        "size": 3756,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/initial-analysis-prioritization-catalog.yaml",
+        "sha256": "a78d4cb6860b948aa4bca438dced34895046f5adc8206f3ba9344b6a98e61f05",
+        "size": 2201,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/initial-analysis-prioritization.md",
+        "sha256": "984dfb04091ea1870192460dc9f22aec64cadda960ff51b1945f0c1cec814a6a",
+        "size": 6726,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/refactoring-planning-catalog.yaml",
+        "sha256": "0b73f05e58321625909f61f62f4463534668cb2115b02c583f850a93d37b1d91",
+        "size": 1444,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/refactoring-planning.md",
+        "sha256": "1c3000c115b9b70c88984cdd704d99837702a899497c6b000116e70a5ff8d8cd",
+        "size": 4565,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/refactoring-test-safety-catalog.yaml",
+        "sha256": "128b3ca4b805d06b9d523286e17c748fdec79c3193be06e8a25a0043a50836d3",
+        "size": 2625,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/refactoring-test-safety.md",
+        "sha256": "6fbd70453a9755b55e0f5cc39f6f40f0ad53993f4cf4874a981b5893331196bb",
+        "size": 7154,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/reporting-status-ux.md",
+        "sha256": "b450e30f993cbf1a880ae3eb0e5757492d5267ed706f8c2a22797615f51aa45c",
+        "size": 4456,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/technology-profile-catalog.yaml",
+        "sha256": "24e6cd970abf7e7c88cd58cf2e134f49f0acbbf3d9a858d5b05ca6f9537e5ec3",
+        "size": 1495,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/technology-profiles.md",
+        "sha256": "e89d3ee5e831da053287c58db96e69becb0636d06120a40a790534489d1ec020",
+        "size": 4824,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/ux-usability-catalog.yaml",
+        "sha256": "007c9848c36da6701104b752869a7b09261adf264f89195adc0b4378ac9f16ec",
+        "size": 2170,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/ux-usability.md",
+        "sha256": "98fb59637670a3b922d9c84a76e53272600458f2e279b88ce7da8c6681fbfe56",
+        "size": 4751,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/zip-workflow-policy.yaml",
+        "sha256": "e443d34a707e85a9c70d3d45491e5b7a24e0c3744fcb09ae4030c0850e58096d",
+        "size": 791,
+        "candidate_roles": [
+          "knowledge_candidate",
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "src/custom-gpt/knowledge/zip-workflow.md",
+        "sha256": "3df73d6b3cb95210307c55ec9c9bac0d8671b62a5bb10cd524cccf4ade9fbf79",
+        "size": 5307,
+        "candidate_roles": [
+          "knowledge_candidate"
+        ]
+      },
+      {
+        "path": "src/instructions/core.md",
+        "sha256": "6630bb93395299cd7c720dca759f3a81bd4013d0e60ec238f29cf0cef756dffa",
+        "size": 5874,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/skills/kodanalys/behavior.md",
+        "sha256": "93dce2e8341471b94de7c93121d0fbbcd437443d61ddfe46689b320b3a5895ec",
+        "size": 7609,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/skills/leverans-och-status/behavior.md",
+        "sha256": "210ec67a5a6bcc358aa0c3170cdf77beed91610f2c69b20fece0a79c25727197",
+        "size": 6134,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/skills/refaktorering/behavior.md",
+        "sha256": "6c9cd2433ed6993b9b21b298657b646e5ede9c8be22e7c6f46d63c2d5d02a7de",
+        "size": 2462,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/instructions/system.md",
+        "sha256": "76cb498ddf607b65339f53d7f2e6d4c560812e02aa6975079b7520f308c73123",
+        "size": 22079,
+        "candidate_roles": [
+          "instruction_candidate"
+        ]
+      },
+      {
+        "path": "src/runtime-policy/operational-execution-policy.md",
+        "sha256": "437a5970ebff66fe59e7c86fa0fa2451d08a0ce75473178958df34325e854a26",
+        "size": 1521,
+        "candidate_roles": []
+      },
+      {
+        "path": "src/runtime-policy/optional-companion-verification-policy.md",
+        "sha256": "5ecc795e6da7fa4faf3645a4ace815815b8fedf99527155c069acd3f868ff596",
+        "size": 2656,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/STATUS.template.md",
+        "sha256": "8efbf3b0777de5f7b2b5439077134d631ddfe6cf071e5cb44434fccf6d1eaf14",
+        "size": 353,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/analysis-report.template.md",
+        "sha256": "84c6758729df58639ecef5035b07b7bb16439f8f118012a758cffd3e291508f3",
+        "size": 392,
+        "candidate_roles": []
+      },
+      {
+        "path": "templates/step-summary.template.md",
+        "sha256": "34560737e9688889e5e73a633e11374900a93ffab9d7532dc4367b8e908e110b",
+        "size": 212,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/README.md",
+        "sha256": "3f13f8c5d988fd0a116add5aa8e649fac9780d7b960f1c1faa654eb8fca43e72",
+        "size": 897,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/fixtures/planning/analysis.yaml",
+        "sha256": "db55ac7cc94192ba25fd8e8410578adf97a8a396553ec3863dc7721e0a34092a",
+        "size": 1052,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/planning/findings/F-001.yaml",
+        "sha256": "ca4b3cadee2192982b1107f859584ea5a052bac5ff427d7489d1a27091c99661",
+        "size": 640,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/planning/findings/F-002.yaml",
+        "sha256": "0b811f9a2b6869754baab8476d74bf6cd09ab09ec132bf1a0cb2731eb123e173",
+        "size": 639,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/profiles/generic-backend/Makefile",
+        "sha256": "0484fddbb3ca2579929eba4e4a87954002e554d8902226151826fadf1ef0c9f4",
+        "size": 18,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/fixtures/profiles/java-quarkus/mvnw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/fixtures/profiles/java-quarkus/pom.xml",
+        "sha256": "8ccce5765ea2040f13f308717b51fc3eb8e7630addfa57503300a47cb9ab9fff",
+        "size": 140,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/fixtures/profiles/react/package-lock.json",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/profiles/react/package.json",
+        "sha256": "28c251e747e9140905fc7b547fda3964b80777a465a2411cfe3de5f9461f6e2f",
+        "size": 211,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/profiles/react/tsconfig.json",
+        "sha256": "c42fa568b11e5ac27de30206509ef6e1f5e33915138942a7892cd47bef3884dc",
+        "size": 40,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/profiles/typescript/package.json",
+        "sha256": "56c80bc671a9b6afca70ab02b2865447bedcb2982bc7ed322c5158360f5f7115",
+        "size": 179,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/profiles/typescript/pnpm-lock.yaml",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/fixtures/profiles/typescript/tsconfig.json",
+        "sha256": "671920f9e86e8620695b89c0328206cb79c2ae66dd7bf466a0644e20d1cfd9f1",
+        "size": 36,
+        "candidate_roles": [
+          "configuration_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_architecture_pattern_catalog.py",
+        "sha256": "a1b969a6cef99e29584862b3c9a84c85476dd113f227b2994c79a74983f99b9b",
+        "size": 1627,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_build_distributions.py",
+        "sha256": "efe5ac1a5f2ee4c1fb4b5f499f7c2276f8bb35a169b788100f220756c3a627f0",
+        "size": 2459,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_evals.py",
+        "sha256": "3a8a5f52f909014f220d4d5be0edea892a9cdb023017c5ac37df8541c045eb67",
+        "size": 1542,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_github_pr_workflow.py",
+        "sha256": "51d734cddd10181da654873246859b2c4823f99a10db0bb39d2f72574c332394",
+        "size": 1273,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_heuristic_catalog.py",
+        "sha256": "5c7d11af37e1d1704c4fd1d5361eafd9e1087672012ebfed1aab3acee35febcc",
+        "size": 1321,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_initial_analysis_prioritization.py",
+        "sha256": "0e541be6c7633b585957d31bbad9a0bbca6b223e6899198c5af7e4a202bb28da",
+        "size": 1946,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_offline_companion_fallback.py",
+        "sha256": "2ea610747680caeb9b48e565405aa4d2f84d2541ef81c4b94944e301d61224ca",
+        "size": 3281,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_opencode_distribution.py",
+        "sha256": "d441ae156d17a108482ccbd70303e7c2099ba2e282857ba252bd14e7e1121aac",
+        "size": 1215,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_optional_companion_policy.py",
+        "sha256": "32712cf4f2469aaea15bad6c97f22c319d59f028252b3ff23ca248afdb73df5d",
+        "size": 1353,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_refactoring_planning.py",
+        "sha256": "711de5c5bd584b54b624ab2cc7c63baef10bd72215e0de2a427c17c035aeec1f",
+        "size": 3254,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_refactoring_test_safety.py",
+        "sha256": "d137e31b5486c9a4bb047456be53af13c0a64d9547b55f1821736dbb485812ca",
+        "size": 2307,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_reporting_status_ux.py",
+        "sha256": "3fdf2a0d3defcc41a29536a431ff1f9a70af043d8cc934d2aaead5686ebd12f0",
+        "size": 1597,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_status_models.py",
+        "sha256": "ff7eabf9250a61df440ad0b840d36146cb922d5095c8b8347a9c2c50a954c1a9",
+        "size": 1047,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_technology_profiles.py",
+        "sha256": "e1c859f785a5fc7c6c27b44b2cdc1f8e74c249eb067862540cbf9869cf43c431",
+        "size": 1561,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_ux_usability.py",
+        "sha256": "f5ba1b905a417d7c2a6baf5b7087f9833ecfa4e77da523401740e94cca2eee68",
+        "size": 1618,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/test_zip_workflow.py",
+        "sha256": "1cb11d521fa7b337112d65e8f35e6eed739f327a53eb3aa218fe1736ed5b19de",
+        "size": 4889,
+        "candidate_roles": [
+          "script_candidate"
+        ]
+      },
+      {
+        "path": "tests/runtime/zip-workflow-scenarios.md",
+        "sha256": "75a48b1cba20a6beaeae72b29ffd68fc45d552f06417bb3f122ea4b37c0a3ef6",
+        "size": 1646,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/architecture-patterns.md",
+        "sha256": "4dfe9288ed7c2a9a7e95d6b29660459f319a49a104bb8452866b86796288f594",
+        "size": 4545,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/canonical-behavior.md",
+        "sha256": "47ea0585942c74fc6aab755806c9bb9e08d9bb8d071d4f95a3b728619e6f1e00",
+        "size": 4308,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/code-quality-heuristics.md",
+        "sha256": "73643974d22be5032cc7138828049b108c1decd9b1c1ddb9329f8fad3369a4af",
+        "size": 6211,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/initial-analysis-prioritization.md",
+        "sha256": "fcbcff9fa86fe1d5351e1aa656e76dc30e851f9d3c72474eef9eab8af9a8b4c4",
+        "size": 1786,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/refactoring-test-safety.md",
+        "sha256": "ac3542cf998f4f7fdfe08b4114135187479370c8742c37ea796c366eae5fba34",
+        "size": 2785,
+        "candidate_roles": []
+      },
+      {
+        "path": "tests/scenarios/ux-usability.md",
+        "sha256": "de81330809878f9d2a7a67bfdaa49e3d232e3f4b6655a6f80646f8287478bd96",
+        "size": 997,
+        "candidate_roles": []
+      }
+    ],
+    "candidates": {
+      "instruction_candidate": [
+        "skills/kodanalys/SKILL.md",
+        "skills/leverans-och-status/SKILL.md",
+        "skills/refaktorering/SKILL.md",
+        "src/custom-gpt/INSTRUCTIONS.md",
+        "src/instructions/system.md"
+      ],
+      "knowledge_candidate": [
+        "docs/artifact-review-1.6.26.md",
+        "docs/canonical-builder-trial-1.6.26.md",
+        "docs/concept-analysis.md",
+        "docs/development-plan.md",
+        "docs/five-runtime-build-trial-1.6.26.md",
+        "docs/known-limitations.md",
+        "docs/migration-engine-verification-1.6.26.md",
+        "docs/migration-execution-results-1.6.26.md",
+        "docs/migration-gpt-byggaren-1.6.26.md",
+        "docs/plugin-mapping-decision-1.6.26.md",
+        "docs/release-notes-gpt-builder-1.5.0-migration.md",
+        "docs/release-readiness.md",
+        "docs/runtime-parity.md",
+        "knowledge/README.md",
+        "knowledge/architecture-pattern-catalog.yaml",
+        "knowledge/architecture-patterns.md",
+        "knowledge/code-quality-heuristic-catalog.yaml",
+        "knowledge/code-quality-refactoring.md",
+        "knowledge/github-pr-workflow-policy.yaml",
+        "knowledge/github-pr-workflow.md",
+        "knowledge/initial-analysis-prioritization-catalog.yaml",
+        "knowledge/initial-analysis-prioritization.md",
+        "knowledge/refactoring-planning-catalog.yaml",
+        "knowledge/refactoring-planning.md",
+        "knowledge/refactoring-test-safety-catalog.yaml",
+        "knowledge/refactoring-test-safety.md",
+        "knowledge/reporting-status-ux.md",
+        "knowledge/technology-profile-catalog.yaml",
+        "knowledge/technology-profiles.md",
+        "knowledge/ux-usability-catalog.yaml",
+        "knowledge/ux-usability.md",
+        "knowledge/zip-workflow-policy.yaml",
+        "knowledge/zip-workflow.md",
+        "src/custom-gpt/knowledge/architecture-pattern-catalog.yaml",
+        "src/custom-gpt/knowledge/architecture-patterns.md",
+        "src/custom-gpt/knowledge/code-quality-heuristic-catalog.yaml",
+        "src/custom-gpt/knowledge/code-quality-refactoring.md",
+        "src/custom-gpt/knowledge/github-pr-workflow-policy.yaml",
+        "src/custom-gpt/knowledge/github-pr-workflow.md",
+        "src/custom-gpt/knowledge/initial-analysis-prioritization-catalog.yaml",
+        "src/custom-gpt/knowledge/initial-analysis-prioritization.md",
+        "src/custom-gpt/knowledge/refactoring-planning-catalog.yaml",
+        "src/custom-gpt/knowledge/refactoring-planning.md",
+        "src/custom-gpt/knowledge/refactoring-test-safety-catalog.yaml",
+        "src/custom-gpt/knowledge/refactoring-test-safety.md",
+        "src/custom-gpt/knowledge/reporting-status-ux.md",
+        "src/custom-gpt/knowledge/technology-profile-catalog.yaml",
+        "src/custom-gpt/knowledge/technology-profiles.md",
+        "src/custom-gpt/knowledge/ux-usability-catalog.yaml",
+        "src/custom-gpt/knowledge/ux-usability.md",
+        "src/custom-gpt/knowledge/zip-workflow-policy.yaml",
+        "src/custom-gpt/knowledge/zip-workflow.md"
+      ],
+      "script_candidate": [
+        "scripts/build_distributions.py",
+        "scripts/build_optional_engine.py",
+        "scripts/check_project_hygiene.py",
+        "scripts/derive_next_step.py",
+        "scripts/detect_technology_profiles.py",
+        "scripts/generate_refactoring_plan.py",
+        "scripts/github_pr_decision.py",
+        "scripts/interpret_progress_command.py",
+        "scripts/offline_companion_routing.py",
+        "scripts/preflight_gpt_builder_1626.py",
+        "scripts/prepare_builder_1626.py",
+        "scripts/stamp_skill_versions.py",
+        "scripts/test_python_profile_detection.py",
+        "scripts/test_stamp_skill_versions.py",
+        "scripts/validate_canonical_assembly.py",
+        "scripts/validate_canonical_engine_fallback.py",
+        "scripts/validate_modular_skill_assembly.py",
+        "scripts/validate_openai_plugin.py",
+        "scripts/validate_opencode_runtime.py",
+        "scripts/validate_project_status.py",
+        "scripts/validate_release_readiness.py",
+        "scripts/validate_runtime_models.py",
+        "scripts/validate_runtime_parity.py",
+        "scripts/validate_skill_sources.py",
+        "scripts/validate_workflow_parity.py",
+        "scripts/zip_work_status.py",
+        "scripts/zip_workspace.py",
+        "tests/runtime/test_architecture_pattern_catalog.py",
+        "tests/runtime/test_build_distributions.py",
+        "tests/runtime/test_evals.py",
+        "tests/runtime/test_github_pr_workflow.py",
+        "tests/runtime/test_heuristic_catalog.py",
+        "tests/runtime/test_initial_analysis_prioritization.py",
+        "tests/runtime/test_offline_companion_fallback.py",
+        "tests/runtime/test_opencode_distribution.py",
+        "tests/runtime/test_optional_companion_policy.py",
+        "tests/runtime/test_refactoring_planning.py",
+        "tests/runtime/test_refactoring_test_safety.py",
+        "tests/runtime/test_reporting_status_ux.py",
+        "tests/runtime/test_status_models.py",
+        "tests/runtime/test_technology_profiles.py",
+        "tests/runtime/test_ux_usability.py",
+        "tests/runtime/test_zip_workflow.py"
+      ],
+      "configuration_candidate": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/migration-distribution-build.yml",
+        ".github/workflows/migration-preflight.yml",
+        ".github/workflows/release.yml",
+        "canonical/assembly.json",
+        "canonical/modular-assembly.json",
+        "evals/e2e-cases.json",
+        "evals/model-compatibility/01-resume.yaml",
+        "evals/model-compatibility/02-validation-failure.yaml",
+        "evals/model-compatibility/03-github-pr.yaml",
+        "evals/model-compatibility/04-zip.yaml",
+        "examples/planning/refactoring-plan.yaml",
+        "gpt-project.yaml",
+        "knowledge/architecture-pattern-catalog.yaml",
+        "knowledge/code-quality-heuristic-catalog.yaml",
+        "knowledge/github-pr-workflow-policy.yaml",
+        "knowledge/initial-analysis-prioritization-catalog.yaml",
+        "knowledge/refactoring-planning-catalog.yaml",
+        "knowledge/refactoring-test-safety-catalog.yaml",
+        "knowledge/technology-profile-catalog.yaml",
+        "knowledge/ux-usability-catalog.yaml",
+        "knowledge/zip-workflow-policy.yaml",
+        "project-status.yaml",
+        "reconstructed-canonical/plugin-migration-plan.json",
+        "schemas/analysis-report.schema.json",
+        "schemas/artifact-contract.schema.json",
+        "schemas/capability-contract.schema.json",
+        "schemas/examples/finding.yaml",
+        "schemas/examples/refactoring-plan.yaml",
+        "schemas/examples/work-status-github.yaml",
+        "schemas/examples/work-status-zip.yaml",
+        "schemas/finding.schema.json",
+        "schemas/project-status.schema.json",
+        "schemas/refactoring-plan.schema.json",
+        "schemas/source-manifest.schema.json",
+        "schemas/tool-contract.schema.json",
+        "schemas/work-status.schema.json",
+        "schemas/workspace-state-contract.schema.json",
+        "src/custom-gpt/knowledge/architecture-pattern-catalog.yaml",
+        "src/custom-gpt/knowledge/code-quality-heuristic-catalog.yaml",
+        "src/custom-gpt/knowledge/github-pr-workflow-policy.yaml",
+        "src/custom-gpt/knowledge/initial-analysis-prioritization-catalog.yaml",
+        "src/custom-gpt/knowledge/refactoring-planning-catalog.yaml",
+        "src/custom-gpt/knowledge/refactoring-test-safety-catalog.yaml",
+        "src/custom-gpt/knowledge/technology-profile-catalog.yaml",
+        "src/custom-gpt/knowledge/ux-usability-catalog.yaml",
+        "src/custom-gpt/knowledge/zip-workflow-policy.yaml",
+        "tests/fixtures/planning/analysis.yaml",
+        "tests/fixtures/planning/findings/F-001.yaml",
+        "tests/fixtures/planning/findings/F-002.yaml",
+        "tests/fixtures/profiles/react/package-lock.json",
+        "tests/fixtures/profiles/react/package.json",
+        "tests/fixtures/profiles/react/tsconfig.json",
+        "tests/fixtures/profiles/typescript/package.json",
+        "tests/fixtures/profiles/typescript/pnpm-lock.yaml",
+        "tests/fixtures/profiles/typescript/tsconfig.json"
+      ]
+    },
+    "analysis_contract": {
+      "purpose": "Classify project behavior, knowledge, dependencies and workflows based on evidence",
+      "evidence_rule": "Every proposed fact must cite a source_files.path and SHA-256",
+      "uncertainty_rule": "Mark unresolved source ambiguity for review; do not invent behavior",
+      "output": "platform-neutral reviewed project model before runtime configuration"
+    },
+    "release_ready": false,
+    "runtime_activated": false
+  },
+  "project_hygiene": {
+    "status": "review_required",
+    "missing_documents": [],
+    "possible_stale_versions": [],
+    "ci_references_to_reconcile": [],
+    "legacy_validator_candidates": [
+      "scripts/validate_workflow_parity.py",
+      "scripts/validate_release_readiness.py",
+      "scripts/validate_runtime_parity.py"
+    ],
+    "broken_document_links": [],
+    "open_development_checklist_items": [],
+    "open_migration_checklists": [
+      {
+        "file": "docs/migration-gpt-byggaren-1.6.26.md",
+        "open_items": [
+          "Befintlig baseline validerad.",
+          "Migreringsrapport genererad och granskad.",
+          "Kanonisk motor installerad utan förlust av domänlogik.",
+          "Alla fem nya distributioner byggda.",
+          "Samtliga fem runtimevalideringar passerade.",
+          "Kontroller av semantisk paritet och testfall passerade.",
+          "CI och GitHub Release uppdaterade och gröna.",
+          "README och projektstatus beskriver verifierat levererat läge."
+        ]
+      }
+    ],
+    "unresolved_status_claims": [],
+    "files_deleted": [],
+    "documentation_modified": false,
+    "required_actions": [
+      "Update README, PROJECT, STATUS, development plan and migration checklist together.",
+      "Compare legacy validator behavior with canonical checks before deleting any file.",
+      "Reconcile CI identifiers and actual validation evidence; do not claim host parity from ZIP builds.",
+      "Verify no documentation points at removed paths before release."
+    ]
+  },
+  "migration_steps": [
+    {
+      "id": "inventory",
+      "title": "Inventera källprojekt",
+      "status": "completed"
+    },
+    {
+      "id": "model",
+      "title": "Granska projektmodell och runtime-mappning",
+      "status": "completed"
+    },
+    {
+      "id": "engine",
+      "title": "Bedöm och installera kanonisk byggmotor",
+      "status": "pending_or_blocked"
+    },
+    {
+      "id": "distributions",
+      "title": "Bygg och kontrollera aktiverade distributioner",
+      "status": "pending_or_blocked"
+    },
+    {
+      "id": "hygiene",
+      "title": "Uppdatera dokumentation och granska äldre filer",
+      "status": "review_required"
+    },
+    {
+      "id": "release",
+      "title": "Slutverifiera runtime och release",
+      "status": "pending"
+    }
+  ],
+  "next_step": {
+    "id": "engine",
+    "title": "Bedöm och installera kanonisk byggmotor"
+  }
+}

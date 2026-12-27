@@ -1,26 +1,22 @@
 # Kodförbättraren
 
-Kodförbättraren analyserar och förbättrar befintlig programvara inkrementellt. Den stöder ZIP-baserat arbete och GitHub/PR-flöden, med analys, prioritering, baseline och regressionstester före avslutade förbättringssteg.
+Analys och säker, inkrementell förbättring av befintliga kodprojekt i ZIP- eller GitHub/PR-läge. Baseline, regressionstest, projektspecifik verifiering och auktoritativ arbetsstatus styr nästa steg.
 
-## Kanoniska källor och distribution
+## Distributioner
 
-`src/instructions/system.md` är den sammanställda, kanoniska legacy-instruktionen. Dess modulära motsvarighet ligger i `src/instructions/core.md` och `src/instructions/skills/`, med byte-för-byte-paritet enligt `canonical/modular-assembly.json`.
+Projektversion **1.5.0**, distributionsmotor **GPT Byggaren 1.7.1** (originalfiler installerade och versionslåsta i källprojektet). En gemensam profil i `gpt-project.yaml` bygger Chat, ChatGPT Plugin, Claude Projects, Claude Skills, Claude Plugin och OpenCode samt projekt-ZIP och en separat valfri Engine ZIP. Custom GPT är historiskt och byggs inte längre.
 
-Projektet har två distributionsspår som måste skiljas åt:
+Tre domänskills bevaras: kodanalys, refaktorering och leverans-och-status. Claude Plugin har dessutom den genererade ingången `/kodforbattraren:start`. Alla distributionsnamn saknar gpt-prefix. Källor: `src/instructions/core.md` och `src/instructions/skills/`; den äldre samlingsinstruktionen används endast för regression av sektionsparitet.
 
-- **Äldre profil i `gpt-project.yaml` och ordinarie CI:** Chat ZIP, Custom GPT, OpenCode och OpenAI Plugin är aktiva; Claude Projects är inaktiv i denna profil.
-- **Migrerat releaseflöde:** `.github/workflows/release.yml` använder versionslåst **GPT Byggaren 1.6.26**, genererar en separat migrationsprojektkopia genom `scripts/prepare_builder_1626.py` och bygger fem runtime-distributioner samt en komplett projekt-ZIP. En separat, valfri Engine ZIP byggs och självtestas. Det migrerade flödet ersätter inte automatiskt den äldre profilens inställningar på `main`.
+## Bygg och verifiera
 
-Byggda arkiv hör hemma i distributionsartefakter, inte som kanonisk källa. GitHub-releaseversionen och eventuell installerad Plugin-version ska verifieras mot faktiska releaseartefakter före påståenden om driftsatt version.
+Med Python 3.12 och projektets beroenden:
 
-## Verifiering och valfria verktyg
+```sh
+python -m pip install -r requirements-ci.txt
+PYTHONDONTWRITEBYTECODE=1 python scripts/verify_delivery.py --version 1.5.0
+```
 
-ZIP kräver inte GitHub. Kodförbättraren föredrar tillgänglig lokal build/test i ZIP-läge och befintlig GitHub Actions i GitHub-läge. Vid behov får de valfria pluginerna Agent Workspace (isolering, build, test), PWA Preview (temporär publicering av säker statisk webb) och Browser Screenshot (visuella eller verkligt interaktiva webbläsarkontroller) användas. Frånvaro av plugin blockerar inte analys eller planering; en obligatorisk ej körd kontroll får aldrig rapporteras som PASS.
+CI och release använder samma gate. Releaseversionen hämtas från taggen. ZIP-paketens integritet, resursisolering och Engine-smoke-test kontrolleras; livevärdar och semantisk modellparitet måste verifieras separat. Agent Workspace, PWA Preview och Browser Screenshot är fortsatt valfria.
 
-Se `src/runtime-policy/optional-companion-verification-policy.md`. PR #10 införde instruktioner och statiska kontraktstester. PR #11 tillförde offline-fallbacktester av en ren referensmodell; dessa anropar **inte** live-MCP och bevisar inte i sig faktisk modellorkestrering.
-
-## Projektstatus och underlag
-
-`project-status.yaml` är den auktoritativa arbetsstatusen. Se även `STATUS.md`, `PROJECT.md`, `docs/development-plan.md`, `docs/release-readiness.md` och `docs/known-limitations.md`.
-
-Version `1.0.0` är projektets dokumenterade domänbaslinje och ska inte förväxlas med GPT Byggaren-motorns `1.6.26`.
+Se [migrationsrapport](docs/migration-gpt-byggaren-1.7.1.md), [status](STATUS.md) och [runtimeparitet](docs/runtime-parity.md).

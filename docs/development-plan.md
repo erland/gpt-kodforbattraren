@@ -5,7 +5,7 @@
 - **Arbetsnamn:** Kodförbättraren
 - **Syfte:** En GPT som analyserar befintlig källkod, prioriterar förbättringar och genomför dem säkert och inkrementellt med stöd för både ZIP-baserat arbete och GitHub/PR-baserat arbete.
 - **Projektprofil:** `zip_first_advanced`
-- **Distributioner:** Chat ZIP och Custom GPT från samma canonical beteende- och capability-kontrakt.
+- **Distributioner:** Historiska steg nedan dokumenterar dåvarande mål. Från 1.5.0 gäller sex runtime-mål enligt migrationsrapporten.
 - **Planversion:** 1
 
 ## Målbild
@@ -596,3 +596,7 @@ Nästa rekommenderade steg är **Steg 3 – Skapa canonical projektstruktur**. D
 - implementation får inte markeras verifierad utan faktisk shell/code-verifiering,
 - GitHub/ZIP-leverans påstås endast när hosten faktiskt erbjuder motsvarande capability,
 - CI/release workflow parity passerar.
+
+## Underhållsmigrering 1.5.0 (GPT Byggaren 1.7.1)
+
+Inventering, projektmodell, motor, sex distributioner, dokumentationshygien och slutverifiering redovisas i [migrationsrapporten](migration-gpt-byggaren-1.7.1.md). De historiska numrerade stegen bevaras. Nästa: GitHub CI och granskning av release.

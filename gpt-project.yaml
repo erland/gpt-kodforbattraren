@@ -3,6 +3,7 @@ project:
   id: kodforbattraren
   name: Kodförbättraren
   language: sv
+  description: Analys och säker stegvis förbättring av befintliga kodprojekt.
 analysis:
   profile: zip_first_advanced
   source: docs/concept-analysis.md
@@ -10,26 +11,35 @@ analysis:
     strategy: peer_candidates
     candidates:
     - runtime_id: chatgpt_chat
-      suitability: ready
+      suitability: equivalent_runtime_dependent
       activate_by_default: true
-      reason: ZIP/GitHub-flödet, filhantering och verifiering stöds väl i Chat-runtime.
-    - runtime_id: chatgpt_custom
-      suitability: reduced
-      activate_by_default: true
-      reason: Kärnanalys och stegvis förbättring stöds, men GitHub write-capability och lokal exekvering är plattformsberoende.
+      reason: Paketering från gemensam källa; faktisk filåtkomst, Python, GitHub och
+        testförmåga beror på värdmiljön.
     - runtime_id: claude_project
-      suitability: reduced
-      activate_by_default: false
-      reason: Instruktioner och Knowledge kan paketeras men persistent workspace och deterministisk lokal verifiering är begränsad.
-    - runtime_id: opencode
-      suitability: ready
+      suitability: equivalent_runtime_dependent
       activate_by_default: true
-      reason: Workspace, lokal kodändring, shell/build/test och Git-arbete matchar Kodförbättrarens kärnflöde.
+      reason: Paketering från gemensam källa; faktisk filåtkomst, Python, GitHub och
+        testförmåga beror på värdmiljön.
+    - runtime_id: claude_skills
+      suitability: equivalent_runtime_dependent
+      activate_by_default: true
+      reason: Paketering från gemensam källa; faktisk filåtkomst, Python, GitHub och
+        testförmåga beror på värdmiljön.
+    - runtime_id: claude_plugin
+      suitability: equivalent_runtime_dependent
+      activate_by_default: true
+      reason: Paketering från gemensam källa; faktisk filåtkomst, Python, GitHub och
+        testförmåga beror på värdmiljön.
+    - runtime_id: opencode
+      suitability: equivalent_runtime_dependent
+      activate_by_default: true
+      reason: Paketering från gemensam källa; faktisk filåtkomst, Python, GitHub och
+        testförmåga beror på värdmiljön.
     - runtime_id: openai_plugin
       suitability: equivalent_runtime_dependent
       activate_by_default: true
-      reason: Skills-first runtime kan bära canonical state machine, policies, schemas och stödresurser när hosten erbjuder writable workspace, persistent state, shell/code execution samt valfri GitHub/archive-capability.
-
+      reason: Paketering från gemensam källa; faktisk filåtkomst, Python, GitHub och
+        testförmåga beror på värdmiljön.
 model_robustness:
   level: stateful
   design_target: simpler_and_stronger_llms
@@ -39,7 +49,7 @@ model_robustness:
   model_compatibility:
     scenarios: evals/model-compatibility/
 instructions:
-  canonical: src/instructions/system.md
+  canonical: src/instructions/core.md
   core_contract:
     enabled: true
     required_markers:
@@ -53,6 +63,9 @@ instructions:
     required_runtime_dependencies: []
     max_required_file_hops: 1
     knowledge_may_not_be_required_for_core_behavior: true
+  mode: modular_skills
+  core: src/instructions/core.md
+  assembly: canonical/modular-assembly.json
 capabilities:
   contract_version: 1
   schema: schemas/capability-contract.schema.json
@@ -61,7 +74,8 @@ capabilities:
   requirements:
     web:
       level: optional
-      reason: Kan behövas för aktuell dokumentation och teknikfakta men är inte kärna för lokal kodanalys.
+      reason: Kan behövas för aktuell dokumentation och teknikfakta men är inte kärna
+        för lokal kodanalys.
     filesystem:
       read: required
       write: required
@@ -77,10 +91,10 @@ capabilities:
       level: required
     external_tools:
       level: recommended
-      reason: GitHub/PR-arbete kräver autentiserad extern integration när det arbetsläget används.
+      reason: GitHub/PR-arbete kräver autentiserad extern integration när det arbetsläget
+        används.
     image_generation:
       level: not_required
-
 artifacts:
   contract_version: 1
   schema: schemas/artifact-contract.schema.json
@@ -116,7 +130,6 @@ artifacts:
       requirement: required
       persistence: persistent
       multiplicity: many
-
 workspace_state:
   contract_version: 1
   schema: schemas/workspace-state-contract.schema.json
@@ -136,12 +149,10 @@ workspace_state:
   runtime_preferences:
     chat: workspace_file
     agent: workspace_file
-
 tools:
   contract_version: 1
   schema: schemas/tool-contract.schema.json
   tools: []
-
 workflow:
   mode: explicit_state_machine
   policy: src/runtime-policy/operational-execution-policy.md
@@ -156,29 +167,39 @@ workflow:
   - validate_deterministically
   - correct_before_completion_on_failure
   - update_structured_status_after_pass
+  - rebuild_project_zip_when_required
   - recommend_next_step_from_actual_state
   states:
     idea_analysis:
-      next: [architecture]
+      next:
+      - architecture
     architecture:
-      next: [planning]
+      next:
+      - planning
     planning:
-      next: [implementation]
+      next:
+      - implementation
     implementation:
-      next: [validation]
+      next:
+      - validation
     validation:
-      next: [implementation, packaging]
+      next:
+      - implementation
+      - packaging
     packaging:
-      next: [release]
+      next:
+      - release
     release:
-      next: [maintenance]
+      next:
+      - maintenance
     maintenance:
-      next: [implementation, validation]
+      next:
+      - implementation
+      - validation
     blocked:
       control_state: true
     paused:
       control_state: true
-
 knowledge_architecture:
   canonical_root: knowledge
   active_files:
@@ -205,33 +226,143 @@ runtime:
   primary: none
   chat_zip:
     enabled: true
+    bundle_distribution_engine: false
+    role: peer_distribution
+    allow_richer_runtime_than_custom_gpt: true
     entrypoint: START-HERE.md
-    status: implemented
-  custom_gpt:
-    enabled: true
-    instruction:
-      mode: compiled
-      max_characters: 8000
-    knowledge:
-      strategy: compiled
-      max_files: 20
-    status: implemented
-  openai_plugin:
+    start_here_template: templates/START-HERE.chat.md.tpl
+    layout:
+      assistant: assistant
+      knowledge: knowledge
+      schemas: schemas
+      scripts: scripts
+      templates: templates
+      runtime: runtime
+    include:
+      instructions:
+      - src/instructions/system.md
+      policies:
+      - src/runtime-policy/*.md
+      conversation_starters:
+      - src/conversation-starters/**
+      knowledge:
+      - knowledge/**
+      schemas:
+      - schemas/**
+      scripts:
+      - scripts/**
+      templates:
+      - templates/**
+    exclude:
+    - docs/**
+    - tests/**
+    - evals/**
+    - research/**
+    - .github/**
+    - .git/**
+    - build/**
+    - dist/**
+    - project-status.yaml
+    - PROJECT.md
+    - STATUS.md
+    manifest:
+      required: true
+      checksums: true
+    deterministic_build: true
+    omit_empty_runtime_directories: true
+  plugin:
     enabled: true
     role: peer_distribution
-    mode: skills_first
-    artifact_name: kodforbattraren-plugin-{version}.zip
-    skill_id: kodforbattraren
-    state_authority: workspace_file
-    state_path: project-status.yaml
+    mode: openai_plugin
+    layout:
+      manifest_file: plugin.json
+      skills: skills
+      references: references
+      assets: assets
+      scripts: scripts
+    templates:
+      readme: templates/README.plugin.md.tpl
+    validation:
+      require_manifest: true
+      require_skill: true
+      require_skill_frontmatter: true
+  claude:
+    enabled: true
+    role: peer_distribution
+    mode: claude_project
+    project:
+      instructions: project/instructions.md
+      knowledge: project/knowledge
+      runtime_contract: project/runtime-contract.json
+    templates:
+      readme: templates/README.claude.md.tpl
+    validation:
+      require_instructions: true
+      require_runtime_contract: true
+  claude_plugin:
+    enabled: true
+    role: peer_distribution
+    mode: claude_plugin
+    templates:
+      readme: templates/README.claude-plugin.md.tpl
+  opencode:
+    enabled: true
+    role: peer_distribution
+    mode: opencode_workspace
+    layout:
+      instructions: AGENTS.md
+      config: opencode.json
+      tools: .opencode/tools
+      runtime_scripts: scripts
+      runtime_contract: .opencode/runtime-contract.json
+      knowledge: knowledge
+    templates:
+      readme: templates/README.opencode.md.tpl
+    skills:
+      enabled: true
+      directory: .opencode/skills
+      definitions: []
+    validation:
+      require_agents_md: true
+      require_runtime_contract: true
+  custom_gpt:
+    enabled: false
+    role: peer_distribution
+    compilation_mode: adaptive
+    allow_reduced_functionality: true
+    platform_limits:
+      instruction_max_characters: 8000
+      knowledge_max_files: 20
+    notes:
+    - Platform limits are configuration values and must be easy to update.
+    - Custom GPT and Chat ZIP are peer distribution targets derived from the same
+      canonical contract.
+    instruction:
+      mode: compressed
+      max_characters: 8000
+    knowledge:
+      strategy: hybrid
+      max_files: 20
+    builder:
+      instructions: builder/instructions.md
+      conversation_starters: builder/conversation-starters.md
+      capabilities: builder/capabilities.md
+      runtime_contract: builder/runtime-contract.json
+      knowledge_package: builder/knowledge-package
+    templates:
+      readme: templates/README.custom-gpt.md.tpl
+      compatibility: templates/COMPATIBILITY.md.tpl
+      capabilities: templates/capabilities.md.tpl
     compatibility:
-      parity: equivalent_runtime_dependent
-      writable_workspace: required_for_implementation
-      shell: required_for_full_parity
-      code_execution: required_for_full_parity
-      github_write: optional_external_capability
-      archive_output: host_capability_dependent
-      mcp_required_for_script_resources: false
+      report_required: true
+      parity_symbols:
+        equivalent: ✓
+        reduced: '~'
+        missing: '-'
+    validation:
+      block_on_instruction_limit: true
+      block_on_knowledge_limit: true
+      block_on_misleading_core_functionality: true
 development:
   plan: docs/development-plan.md
   status: project-status.yaml
@@ -245,6 +376,7 @@ ci:
   enabled: true
   default: true
   planned: false
+  workflow: .github/workflows/ci.yml
 release:
   github:
     enabled: true
@@ -253,30 +385,41 @@ release:
     optional: false
     version_source: github_release_tag
     workflow: .github/workflows/release.yml
+    artifacts:
+    - project_zip
+    - chat_zip
+    - claude_project_zip_when_enabled
+    - claude_skills_zip_when_enabled
+    - claude_plugin_zip_when_enabled
+    - opencode_zip_when_enabled
+    - plugin_zip_when_enabled
+    - checksums
+    - delivery_manifest
 release_ready:
-  status: true
-  candidate_version: 1.0.0
+  status: false
+  candidate_version: 1.5.0
   report: docs/release-readiness.md
   runtime_parity: docs/runtime-parity.md
   known_limitations: docs/known-limitations.md
-
-
 build:
   deterministic: true
   create_manifest: true
   create_checksums: true
   build_project_zip: true
   build_chat_zip: true
-  build_custom_gpt_zip: true
-  build_claude_zip: false
+  build_custom_gpt_zip: false
+  build_claude_project_zip: true
+  build_claude_skills_zip: true
+  build_claude_plugin_zip: true
   build_opencode_zip: true
   build_plugin_zip: true
-
+  direct_downloads_without_github: true
 runtime_parity:
   registered_runtimes:
   - chatgpt_chat
-  - chatgpt_custom
   - claude_project
+  - claude_skills
+  - claude_plugin
   - opencode
   - openai_plugin
   compared_categories:
@@ -285,9 +428,6 @@ runtime_parity:
   - artifact
   - workspace_state
   - tool
-
-# New canonical directory inventory for staged GPT Byggaren 1.6.26 migration.
-# This declaration does not change enabled runtimes or release targets.
 structure:
   canonical_root: src
   instructions:
@@ -325,3 +465,141 @@ structure:
     path: dist
     generated: true
     create_when_needed: true
+build_system:
+  runtime_target_contract: 2
+  build_script: scripts/build_distributions.py
+  validation_script: scripts/validate_distributions.py
+  targets:
+  - project
+  - chat
+  - claude_project
+  - claude_skills
+  - claude_plugin
+  - opencode
+  - plugin
+  runtime_targets:
+    chat:
+      runtime_id: chatgpt_chat
+      runtime_key: chat_zip
+      builder: chat
+      artifact_type: chat_zip
+      filename_pattern: <project-id>-chat-<version>.zip
+    claude_project:
+      runtime_id: claude_project
+      runtime_key: claude
+      builder: claude
+      artifact_type: claude_project_zip
+      filename_pattern: <project-id>-claude-project-<version>.zip
+    claude_skills:
+      runtime_id: claude_skills
+      runtime_key: claude
+      builder: claude_skills
+      artifact_type: claude_skills_zip
+      filename_pattern: <project-id>-claude-skills-<version>.zip
+    claude_plugin:
+      runtime_id: claude_plugin
+      runtime_key: claude_plugin
+      builder: claude_plugin
+      artifact_type: claude_plugin_zip
+      filename_pattern: <project-id>-claude-plugin-<version>.zip
+    opencode:
+      runtime_id: opencode
+      runtime_key: opencode
+      builder: opencode
+      artifact_type: opencode_zip
+      filename_pattern: <project-id>-opencode-<version>.zip
+    plugin:
+      runtime_id: openai_plugin
+      runtime_key: plugin
+      builder: plugin
+      artifact_type: plugin_zip
+      filename_pattern: <project-id>-plugin-<version>.zip
+  output_root: dist
+  working_root: build
+  deterministic_zip: true
+  manifest: true
+  checksums: sha256
+  project_zip_excludes:
+  - build/**
+  - dist/**
+  - .git/**
+  - '**/__pycache__/**'
+  - '**/.pytest_cache/**'
+skills:
+  contract_version: 1
+  mode: inferred
+  resource_policy: explicit
+  definitions:
+  - id: kodanalys
+    name: kodanalys
+    description: Analysera kodprojekt och prioritera förbättringar
+    source: src/instructions/skills/kodanalys/behavior.md
+    references:
+    - knowledge/architecture-pattern-catalog.yaml
+    - knowledge/architecture-patterns.md
+    - knowledge/code-quality-heuristic-catalog.yaml
+    - knowledge/code-quality-refactoring.md
+    - knowledge/initial-analysis-prioritization-catalog.yaml
+    - knowledge/initial-analysis-prioritization.md
+    - knowledge/technology-profile-catalog.yaml
+    - knowledge/technology-profiles.md
+    - knowledge/ux-usability-catalog.yaml
+    - knowledge/ux-usability.md
+    - src/runtime-policy/optional-companion-verification-policy.md
+    - src/runtime-policy/operational-execution-policy.md
+    assets: []
+    scripts:
+    - scripts/detect_technology_profiles.py
+  - id: refaktorering
+    name: refaktorering
+    description: Genomför avgränsad refaktorering med testskydd
+    source: src/instructions/skills/refaktorering/behavior.md
+    references:
+    - knowledge/code-quality-heuristic-catalog.yaml
+    - knowledge/code-quality-refactoring.md
+    - knowledge/refactoring-planning-catalog.yaml
+    - knowledge/refactoring-planning.md
+    - knowledge/refactoring-test-safety-catalog.yaml
+    - knowledge/refactoring-test-safety.md
+    - src/runtime-policy/optional-companion-verification-policy.md
+    - src/runtime-policy/operational-execution-policy.md
+    assets: []
+    scripts: []
+  - id: leverans-och-status
+    name: leverans-och-status
+    description: Hantera arbetsstatus, nästa steg och leverans
+    source: src/instructions/skills/leverans-och-status/behavior.md
+    references:
+    - knowledge/github-pr-workflow-policy.yaml
+    - knowledge/github-pr-workflow.md
+    - knowledge/refactoring-planning-catalog.yaml
+    - knowledge/refactoring-planning.md
+    - knowledge/reporting-status-ux.md
+    - knowledge/zip-workflow-policy.yaml
+    - knowledge/zip-workflow.md
+    - src/runtime-policy/optional-companion-verification-policy.md
+    - src/runtime-policy/operational-execution-policy.md
+    assets: []
+    scripts:
+    - scripts/derive_next_step.py
+    - scripts/generate_refactoring_plan.py
+    - scripts/github_pr_decision.py
+    - scripts/interpret_progress_command.py
+    - scripts/zip_work_status.py
+    - scripts/zip_workspace.py
+  schema: schemas/skill-contract.schema.json
+engine:
+  enabled: true
+  resources: &id001
+  - scripts/derive_next_step.py
+  - scripts/detect_technology_profiles.py
+  - scripts/generate_refactoring_plan.py
+  - scripts/github_pr_decision.py
+  - scripts/interpret_progress_command.py
+  - scripts/zip_work_status.py
+  - scripts/zip_workspace.py
+  selftest: scripts/selftest.py
+  required_files: *id001
+  python_dependencies:
+  - PyYAML>=6,<7
+  release_repository: erland/gpt-kodforbattraren
